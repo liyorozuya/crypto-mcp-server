@@ -1,0 +1,4 @@
+
+[ethereum]
+rpc_url = "https://file.example.com/rpc"
+chain_id = 5

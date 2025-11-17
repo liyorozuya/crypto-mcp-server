@@ -1,0 +1,12 @@
+target/
+.git/
+.gitignore
+*.md
+.env
+config.toml
+*.log
+scripts/
+deploy/
+.vscode/
+.idea/
+

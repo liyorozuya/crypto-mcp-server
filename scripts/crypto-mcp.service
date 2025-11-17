@@ -1,0 +1,32 @@
+[Unit]
+Description=Crypto MCP Server - Ethereum MCP Server for AI Agents
+After=network.target
+
+[Service]
+Type=simple
+User=crypto-mcp
+Group=crypto-mcp
+WorkingDirectory=/opt/crypto-mcp
+ExecStart=/opt/crypto-mcp/crypto_mcp
+Restart=always
+RestartSec=10
+StandardOutput=journal
+StandardError=journal
+
+# Environment variables (override with systemd environment file)
+Environment="RUST_LOG=info,crypto_mcp=debug"
+
+# Security settings
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/crypto-mcp
+
+# Resource limits
+LimitNOFILE=65536
+MemoryMax=512M
+
+[Install]
+WantedBy=multi-user.target
+
